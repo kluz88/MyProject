@@ -1,0 +1,30 @@
+[project]
+name = "football-coaching-hub-backend"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "volodymyr",email = "volodymyr.kartashov@himolde.no"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pytest",
+    "pytest-asyncio",
+    "passlib[bcrypt]",
+    "asyncpg",
+    "httpx",
+    "email-validator",
+    "pydantic-settings",
+    "python-jose[cryptography]",
+    "python-multipart",
+]
+
+[tool.poetry]
+packages = [{include = "football_coaching_hub_backend", from = "src"}]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
