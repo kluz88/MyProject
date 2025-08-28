@@ -19,8 +19,10 @@ class UserRepository(BaseRepository):
         return pwd_context.verify(plain_password, hashed_password)
 
     async def get_by_email(self, email: str) -> UserInDB | None:
-        record = await self._conn.fetchrow("SELECT * FROM users WHERE email = $1", email)
-        return UserInDB.model_validate(record) if record else None
+        record = await self._conn.fetchrow("SELECT id, email, password_hash, subscription_status, created_at FROM users WHERE email = $1", email)
+        if record:
+            return UserInDB.model_validate(dict(record))
+        return None
 
     async def create_user(self, user: UserCreate) -> User:
         hashed_password = self.get_password_hash(user.password)
